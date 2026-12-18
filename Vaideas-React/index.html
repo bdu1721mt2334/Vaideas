@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0a0a09" />
+    <title>Vaideas Works — Creative & Entertainment Studio</title>
+    <meta
+      name="description"
+      content="An independent creative collective working across film, brand campaigns, original entertainment and live experiences."
+    />
+    <link rel="preload" as="image" href="production.png" />
+    <link
+      rel="preload"
+      as="font"
+      href="bebas-neue.ttf"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="preload" as="image" href="logo.webp" />
+    <script>
+      if (
+        !location.hash &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      )
+        document.documentElement.classList.add("entering");
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

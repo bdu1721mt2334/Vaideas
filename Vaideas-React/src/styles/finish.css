@@ -1,0 +1,357 @@
+:root {
+  --u: max(585px, 100svh);
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  :root {
+    --u: max(360px, 100svh);
+  }
+}
+#opening {
+  height: calc(5.45 * var(--u));
+  z-index: 2;
+  pointer-events: none;
+}
+#work {
+  position: absolute;
+  top: calc(4.45 * var(--u));
+  scroll-margin-top: -60px;
+  width: 1px;
+  height: 1px;
+}
+.stage:not([inert]) {
+  pointer-events: auto;
+}
+.stage[inert] * {
+  pointer-events: none !important;
+}
+#exhibition {
+  margin-top: calc(-2 * var(--u));
+  height: calc(100svh + var(--lead, 100svh) + var(--runway, 950vh));
+}
+#exhibition.index {
+  height: auto;
+  padding-top: calc(var(--u) + 100px);
+}
+.tourBar,
+.tourTop {
+  opacity: var(--controls, 0);
+}
+.examining .tourTop,
+.examining .tourBar {
+  visibility: hidden;
+}
+.inspection:not([hidden]) {
+  position: absolute;
+  bottom: 7svh;
+  left: var(--pad);
+  right: var(--pad);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  animation: appear 0.35s var(--ease);
+}
+.inspection strong {
+  font: clamp(1.7rem, 3.2vw, 4.3rem)/1 Display;
+  text-align: center;
+}
+#leave,
+#turn,
+.winArt:before {
+  font: 600 0.8rem DM;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 13px 19px;
+  border: 1px solid #fff8;
+  border-radius: 55px;
+}
+#leave:hover {
+  background: white;
+  color: black;
+}
+#project {
+  background: #171614;
+  width: min(1190px, 92vw);
+  max-height: 91svh;
+  border: 1px solid #fff2;
+  border-radius: 12px;
+  scrollbar-width: thin;
+}
+#project::backdrop {
+  background: #050403c9;
+  backdrop-filter: blur(14px);
+}
+#project .content {
+  display: grid;
+  grid-template-columns: 1.17fr 1fr;
+  min-height: min(540px, 73svh);
+}
+.caseMedia {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #100f0e;
+}
+.bigPhoto {
+  flex: 1;
+  position: relative;
+  min-height: 260px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.bigPhoto:before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  background: var(--art) center/cover;
+  filter: blur(20px) brightness(0.35);
+}
+#project .bigPhoto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  background: none;
+}
+.bigPhoto:after {
+  content: "+";
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  border-radius: 50%;
+  border: 1px solid #fff8;
+  background: #111a;
+  font: 26px/38px DM;
+  width: 38px;
+}
+#project.fullShot .content {
+  display: block;
+}
+.fullShot .text {
+  display: none;
+}
+.fullShot .caseMedia {
+  height: 88svh;
+}
+.fullShot .bigPhoto:after {
+  content: "−";
+}
+.alternates {
+  padding: 4px 0 16px;
+  gap: 10px;
+}
+.alternates button[aria-pressed="true"] {
+  outline: 2px solid var(--fire);
+  outline-offset: 2px;
+}
+#project .text {
+  align-self: center;
+  min-width: 0;
+  padding: 65px 3.3vw 42px;
+}
+#project small {
+  color: #ff7955;
+  font-size: 0.81rem;
+  letter-spacing: 0.105em;
+}
+#project h2 {
+  font-size: clamp(2.6rem, min(5.1vw, 9svh), 5.6rem);
+  line-height: 0.96;
+  overflow-wrap: anywhere;
+  margin: 18px 0;
+}
+#project p {
+  font: clamp(1rem, 1.2vw, 1.22rem)/1.55 DM;
+  color: #dedbd6;
+}
+.film {
+  border: none;
+}
+.film:before {
+  content: "▶";
+  margin-right: 9px;
+}
+.awardImage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  mix-blend-mode: normal;
+}
+#trophy {
+  width: min(94%, 56svh);
+  touch-action: pan-y;
+  cursor: grab;
+}
+#turn {
+  border: 0;
+  color: #ebc78e;
+}
+#turn:before {
+  content: "⟳";
+  font-size: 1.3rem;
+  margin-right: 10px;
+}
+.wins button {
+  transform-style: preserve-3d;
+  transform: perspective(1200px) rotateX(var(--a, 0deg)) rotateY(var(--b, 0deg));
+  transition: transform 0.42s var(--ease);
+}
+.winArt {
+  transform: translateZ(12px);
+  border-radius: 6px;
+  box-shadow: 0 16px 38px #0006;
+}
+.winArt:before {
+  content: "View project";
+  position: absolute;
+  right: 4%;
+  bottom: 6%;
+  background: #111e;
+  z-index: 2;
+  transition: 0.3s;
+}
+.winArt:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--x, 40%) var(--y, 35%),
+    #ffedc746,
+    transparent 55%
+  );
+  transition: opacity 0.3s;
+}
+.wins button:is(:hover, :focus-visible) .winArt:before {
+  color: black;
+  background: white;
+}
+.wins button:is(:hover, :focus-visible) .winArt:after {
+  opacity: 1;
+}
+.wins strong,
+.wins .eyeline {
+  display: block;
+  transform: translateZ(26px);
+}
+.lastFrame {
+  background: radial-gradient(ellipse, #2e1c14e8, #090807fa 72%);
+}
+.lastFrame h2 {
+  animation: resolve 0.9s var(--ease) both;
+}
+@keyframes resolve {
+  from {
+    filter: blur(5px);
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+#ignite:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 43%,
+    #ffcb8280,
+    #ff550e35 24%,
+    transparent 70%
+  );
+  animation: flash 2.46s both;
+}
+@keyframes flash {
+  0%,
+  68% {
+    opacity: 0;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+.entering h1 b {
+  visibility: hidden;
+}
+@media (max-width: 760px) {
+  .inspection:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    bottom: 4svh;
+  }
+  .inspection strong {
+    grid-row: 1;
+    grid-column: 1/-1;
+  }
+  #leave,
+  #moreInfo,
+  .winArt:before {
+    font-size: 0.72rem;
+    padding: 12px 10px;
+  }
+  #project .content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  #project .bigPhoto {
+    min-height: 32svh;
+  }
+  #project .text {
+    padding: 24px;
+    width: 100%;
+  }
+  #project h2 {
+    margin: 12px 0;
+    font-size: clamp(2.2rem, 10vw, 4rem);
+  }
+  #project p {
+    line-height: 1.42;
+  }
+  #impact {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 52px;
+  }
+  #impact:before {
+    background: radial-gradient(
+      ellipse 65% 29% at 50% 20%,
+      #503318,
+      transparent
+    );
+  }
+  .awardImage {
+    position: relative;
+    inset: auto;
+    opacity: 1;
+    z-index: auto;
+    width: 100%;
+  }
+  #trophy {
+    width: min(69vw, 39svh);
+  }
+  .impactCopy p {
+    margin: 0;
+    max-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #opening {
+    height: auto;
+  }
+  #work {
+    top: 100%;
+  }
+  #exhibition,
+  #exhibition.index {
+    margin-top: 0;
+  }
+  #exhibition.index {
+    padding-top: 100px;
+  }
+}
