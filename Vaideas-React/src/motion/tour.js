@@ -340,7 +340,6 @@ export function mountTour({
     loaded = true;
     try {
       const mod = await import("./room.js");
-      await document.fonts.ready;
       if (signal.aborted) return;
       room = mod.buildRoom(canvas, invalidate);
       onDispose(() => room.dispose());
@@ -485,7 +484,7 @@ export function mountTour({
         stage.classList.remove("examining");
       }
     },
-    { rootMargin: "170% 0px" },
+    { rootMargin: "250% 0px" },
   ).observe(section);
   changeView(grid ? 1 : 0, false);
 }
