@@ -123,28 +123,6 @@ export function mountCinema({
     onDispose(() => clearTimeout(timer));
   } else intro.style.display = "none";
 
-  const countIn = watch(
-    ([entry]) => {
-      if (!entry.isIntersecting) return;
-      countIn.disconnect();
-      if (reduced.matches) return;
-      const nums = all(".stats b"),
-        start = performance.now();
-      function tick(now) {
-        const n = clamp((now - start) / 1300);
-        nums.forEach(
-          (el) =>
-            (el.textContent = Math.round(
-              Number(el.dataset.number) * (1 - (1 - n) ** 3),
-            )),
-        );
-        if (n < 1) requestFrame(tick);
-      }
-      requestFrame(tick);
-    },
-    { threshold: 0.25 },
-  );
-  countIn.observe($(".stats"));
   all(".wins button").forEach(
     (b) =>
       (b.onclick = () =>

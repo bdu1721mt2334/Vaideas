@@ -1,9 +1,12 @@
+import BrandOrbit from "./BrandOrbit";
 const covers = [
   ["production", "Vaideas Works", "The Playbook"],
   [312, "", "Unlocked"],
   [556, "Sony BBC Earth", "Earth Champion"],
   [135, "", "Airtel × SIIMA"],
 ];
+const cameraImage = matchMedia("(max-width:760px)").matches ? "production-mobile.webp" : "production.webp";
+
 export default function Opening() {
   return (
     <>
@@ -23,7 +26,7 @@ export default function Opening() {
                     <div key={src} className="sleeve">
                       <div className={i === 0 ? "face jacket" : "face"}>
                         <img
-                          src={i === 0 ? "production.png" : src + ".webp"}
+                          src={i === 0 ? cameraImage : src + ".webp"}
                           alt=""
                         />
                         <small>{label}</small>
@@ -114,19 +117,20 @@ export default function Opening() {
                 <div className="shots">
                   <img
                     className="current"
-                    src="production.png"
+                    src={cameraImage}
                     fetchPriority="high"
                     alt=""
                   />
                   <img src="live.webp" fetchPriority="low" alt="" />
-                  <img src="camera.webp" fetchPriority="low" alt="" />
+                  <div className="brandScene" />
                 </div>
               </div>
             </div>
             <canvas id="dust" aria-hidden="true"></canvas>
             <div className="vignette"></div>
             <div className="light"></div>
-            <div className="copy">
+            <BrandOrbit />
+<div className="copy">
               <div className="serviceLine">
                 <i />
                 <span>Film production</span>

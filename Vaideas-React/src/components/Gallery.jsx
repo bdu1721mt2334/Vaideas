@@ -22,8 +22,8 @@ export default function Gallery({ filter, onSelect }) {
               </h2>
               <div>
                 <button id="replay">Replay gallery</button>
-                <a className="solid" href="#impact">
-                  See the results
+                <a className="solid" href="#recognition">
+                  See recognition
                 </a>
               </div>
             </div>
@@ -57,7 +57,7 @@ export default function Gallery({ filter, onSelect }) {
               <button id="run" aria-pressed="false">
                 Play tour
               </button>
-              <a href="#impact">Skip gallery</a>
+              <a href="#recognition">Skip gallery</a>
             </div>
             <div className="tourCtrl">
               <button

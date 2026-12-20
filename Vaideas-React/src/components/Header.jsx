@@ -34,9 +34,9 @@ export default function Header() {
           <img src="logo.webp" alt="Vaideas Works" width="420" height="198" />
         </a>
         <nav id="links">
-          <a href="#work">Work</a>
-          <a href="#studio">Studio</a>
-          <a href="#capabilities">Capabilities</a>
+          <a href="#work">Our Work</a>
+          <a href="#studio">About Us</a>
+          <a href="#capabilities">Services</a>
         </nav>
         <a className="talk" href="#contact">
           Let’s talk

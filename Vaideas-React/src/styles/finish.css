@@ -56,7 +56,6 @@
   text-align: center;
 }
 #leave,
-#turn,
 .winArt:before {
   font: 600 0.8rem DM;
   text-transform: uppercase;
@@ -172,26 +171,6 @@
 .film:before {
   content: "▶";
   margin-right: 9px;
-}
-.awardImage {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  mix-blend-mode: normal;
-}
-#trophy {
-  width: min(94%, 56svh);
-  touch-action: pan-y;
-  cursor: grab;
-}
-#turn {
-  border: 0;
-  color: #ebc78e;
-}
-#turn:before {
-  content: "⟳";
-  font-size: 1.3rem;
-  margin-right: 10px;
 }
 .wins button {
   transform-style: preserve-3d;
@@ -311,33 +290,6 @@
   }
   #project p {
     line-height: 1.42;
-  }
-  #impact {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    padding-top: 52px;
-  }
-  #impact:before {
-    background: radial-gradient(
-      ellipse 65% 29% at 50% 20%,
-      #503318,
-      transparent
-    );
-  }
-  .awardImage {
-    position: relative;
-    inset: auto;
-    opacity: 1;
-    z-index: auto;
-    width: 100%;
-  }
-  #trophy {
-    width: min(69vw, 39svh);
-  }
-  .impactCopy p {
-    margin: 0;
-    max-width: 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

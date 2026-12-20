@@ -1,7 +1,7 @@
 export default function Recognition() {
   return (
     <>
-      <section id="awards" className="section">
+      <section id="recognition" className="section">
         <h2>
           Recognition<em>.</em>
         </h2>

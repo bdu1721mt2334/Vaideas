@@ -19,19 +19,19 @@ export default function Studio() {
           <figure>
             <img loading="lazy" src="54.webp" alt="Vaidhya" />
             <figcaption>
-              <h3>Vaidhya</h3>Founder & filmmaker
+              <h3>Vaidhya</h3>Founder & Filmmaker
             </figcaption>
           </figure>
           <figure>
             <img loading="lazy" src="62.webp" alt="Pradeesh Raj" />
             <figcaption>
-              <h3>Pradeesh Raj</h3>Show direction & event production
+              <h3>Pradeesh Raj</h3>Show Direction & Event Production
             </figcaption>
           </figure>
           <figure>
             <img loading="lazy" src="69.webp" alt="Sathish" />
             <figcaption>
-              <h3>Sathish</h3>Social media & digital growth
+              <h3>Sathish</h3>Social Media & Digital Growth
             </figcaption>
           </figure>
         </div>

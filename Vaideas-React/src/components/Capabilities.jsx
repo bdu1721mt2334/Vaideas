@@ -3,7 +3,7 @@ export default function Capabilities() {
     <>
       <section className="section" id="capabilities">
         <h2>
-          Capabilities<em>.</em>
+          Services<em>.</em>
         </h2>
         <div className="services">
           <details>

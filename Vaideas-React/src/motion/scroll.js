@@ -1,3 +1,4 @@
+const lite = document.documentElement.classList.contains("lite");
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
@@ -5,8 +6,8 @@ import "lenis/dist/lenis.css";
 // Touch uses the browser's native momentum. Lenis tracks that position, too.
 export function createScroll({ listen, onDispose, requestFrame }, reduced) {
   const engine = new Lenis({
-    autoRaf: true,
-    smoothWheel: true,
+    autoRaf: !lite,
+    smoothWheel: !lite,
     syncTouch: false,
     lerp: 0.12,
     wheelMultiplier: 0.94,
@@ -38,7 +39,7 @@ export function createScroll({ listen, onDispose, requestFrame }, reduced) {
     engine.scrollTo(target, {
       duration: Math.min(1.45, 0.64 + Math.sqrt(distance) * 0.19),
       easing: (t) => t * t * (3 - 2 * t),
-      immediate: reduced.matches,
+      immediate: reduced.matches || lite,
     });
   };
   // Keep the URL and back button, but avoid a second browser jump on each link.

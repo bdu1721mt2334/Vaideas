@@ -2,16 +2,7 @@
 import * as THREE from "three";
 export function buildRoom(canvas, invalidate) {
   let disposed = false,
-    renderer,
-    pendingInvalidate = false;
-  function queueInvalidate() {
-    if (disposed || pendingInvalidate) return;
-    pendingInvalidate = true;
-    queueMicrotask(() => {
-      pendingInvalidate = false;
-      if (!disposed) invalidate();
-    });
-  }
+    renderer;
   const params = {
     antialias: devicePixelRatio < 2,
     alpha: false,
@@ -95,14 +86,14 @@ export function buildRoom(canvas, invalidate) {
   // floor: radial gradient so it reads warmer near the walls
   function floorTex() {
     const c = document.createElement("canvas");
-    c.width = c.height = 512;
+    c.width = c.height = 1024;
     const x = c.getContext("2d");
-    const g = x.createRadialGradient(256, 256, (256 * RIN) / R, 256, 256, 256);
+    const g = x.createRadialGradient(512, 512, (512 * RIN) / R, 512, 512, 512);
     g.addColorStop(0, "#16141A");
     g.addColorStop(0.55, "#1F1D24");
     g.addColorStop(1, "#18161C");
     x.fillStyle = g;
-    x.fillRect(0, 0, 512, 512);
+    x.fillRect(0, 0, 1024, 1024);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     return t;
@@ -261,10 +252,6 @@ export function buildRoom(canvas, invalidate) {
     printTexs = [],
     labels = [];
   const lookup = new Map();
-  const blurCanvas = document.createElement("canvas");
-  blurCanvas.width = 10;
-  blurCanvas.height = 9;
-  const blurCtx = blurCanvas.getContext("2d");
   let selected = -1,
     oneWall = false,
     catalog = [];
@@ -282,14 +269,21 @@ export function buildRoom(canvas, invalidate) {
   function texture(item) {
     const [title, cat, id] = item;
     if (lookup.has(id)) return lookup.get(id);
-    const texture = makeTexture(384, 518),
+    const scale = matchMedia("(min-width: 900px)").matches ? 1.5 : 1,
+      texture = makeTexture(384 * scale, 518 * scale),
       g = texture.image.getContext("2d");
+    g.scale(scale, scale);
+    g.imageSmoothingQuality = "high";
     const label = makeTexture(384, 156),
       l = label.image.getContext("2d");
-    const src = ({ 563: 312, 119: 116, 150: 157, 263: 421 }[id] || id) + ".webp";
-    let started = false;
+    lookup.set(id, { texture, label });
+    l.fillStyle = "#f9efe3";
+    l.font = "46px Display";
+    l.fillText(title, 8, 53, 368);
+    l.fillStyle = "#dfc3aa";
+    l.font = "30px DM";
+    l.fillText(cat, 8, 101, 368);
     const img = new Image();
-    img.decoding = "async";
     function draw() {
       if (disposed) return;
       g.fillStyle = "#161516";
@@ -308,14 +302,17 @@ export function buildRoom(canvas, invalidate) {
           const h = 384 / aspect;
           g.save();
           g.globalAlpha = 0.42;
-          blurCtx.drawImage(img, 0, 0, 10, 9);
-          g.drawImage(blurCanvas, 192 - 300 * aspect, -41, 600 * aspect, 600);
+          const blur = document.createElement("canvas");
+          blur.width = 10;
+          blur.height = 9;
+          blur.getContext("2d").drawImage(img, 0, 0, 10, 9);
+          g.drawImage(blur, 192 - 300 * aspect, -41, 600 * aspect, 600);
           g.restore();
           g.drawImage(img, 0, 220 - h / 2, 384, h);
         }
         if (!wide) {
           texture.needsUpdate = true;
-          queueInvalidate();
+          invalidate();
           return;
         }
       }
@@ -327,28 +324,12 @@ export function buildRoom(canvas, invalidate) {
       g.fillStyle = "#faaa7d";
       g.fillText(cat.toUpperCase(), 192, 465);
       texture.needsUpdate = true;
-      queueInvalidate();
+      invalidate();
     }
-    const entry = {
-      texture,
-      label,
-      load(priority = "auto") {
-        if (started || disposed) return;
-        started = true;
-        img.fetchPriority = priority;
-        img.onload = draw;
-        img.src = src;
-      },
-    };
-    lookup.set(id, entry);
-    l.fillStyle = "#f9efe3";
-    l.font = "46px Display";
-    l.fillText(title, 8, 53, 368);
-    l.fillStyle = "#dfc3aa";
-    l.font = "30px DM";
-    l.fillText(cat, 8, 101, 368);
     draw();
-    return entry;
+    img.onload = draw;
+    img.src = ({ 563: 312, 119: 116, 150: 157, 263: 421 }[id] || id) + ".webp";
+    return lookup.get(id);
   }
   function set(items) {
     catalog = items;
@@ -363,14 +344,9 @@ export function buildRoom(canvas, invalidate) {
       const pair = texture(item);
       printTexs[i] = pair.texture;
       labels[i] = pair.label;
-      return {
-        idx: i,
-        a: -i * step,
-        side: !oneWall && i % 2 ? "in" : "out",
-        pair,
-      };
+      return { idx: i, a: -i * step, side: !oneWall && i % 2 ? "in" : "out" };
     });
-    list.forEach(({ side, a, idx, pair }, s) => {
+    list.forEach(({ side, a, idx }, s) => {
       const g = new THREE.Group(),
         rr = side === "out" ? R - 0.02 : RIN + 0.02;
       g.position.set(rr * Math.cos(a), 0, rr * Math.sin(a));
@@ -424,7 +400,6 @@ export function buildRoom(canvas, invalidate) {
         border: fr,
         label: lb,
         halo,
-        pair,
       });
     });
   }
@@ -525,15 +500,9 @@ export function buildRoom(canvas, invalidate) {
     pose = p;
     applyPose(p);
     camera.updateMatrixWorld();
-    const visibleQueue = [];
     for (const row of frames) {
       row.label.visible = !onPhone && amount < 0.37 && entrance > 0.77;
       row.group.visible = Math.abs(row.a - p.th) < 1.63;
-      if (Math.abs(row.a - p.th) < 2.2) visibleQueue.push(row);
-    }
-    visibleQueue.sort((a, b) => Math.abs(a.slot - at) - Math.abs(b.slot - at));
-    for (const row of visibleQueue) {
-      row.pair.load(Math.abs(row.slot - at) <= 1 ? "high" : "low");
     }
     if (renderer) renderer.render(scene, camera);
     else paintCanvas();

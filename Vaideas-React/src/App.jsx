@@ -3,7 +3,6 @@ import Header from "./components/Header";
 import Opening from "./components/Opening";
 import Gallery from "./components/Gallery";
 import ProjectDialog from "./components/ProjectDialog";
-import Impact from "./components/Impact";
 import Recognition from "./components/Recognition";
 import Music from "./components/Music";
 import Studio from "./components/Studio";
@@ -26,7 +25,6 @@ export default function App() {
       <main>
         <Opening />
         <Gallery filter={gridFilter} onSelect={setProject} />
-        <Impact />
         <Recognition />
         <Music />
         <Studio />

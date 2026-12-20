@@ -1,3 +1,4 @@
+const lite = document.documentElement.classList.contains("lite");
 export function mountTour({
   scroll,
   $,
@@ -35,7 +36,7 @@ export function mountTour({
     more = $("#moreInfo");
   let list = route,
     filter = "All",
-    grid = reduced.matches;
+    grid = reduced.matches || lite;
   let entrance = 0,
     lead = 0,
     loaded = false,
@@ -340,6 +341,7 @@ export function mountTour({
     loaded = true;
     try {
       const mod = await import("./room.js");
+      await document.fonts.ready;
       if (signal.aborted) return;
       room = mod.buildRoom(canvas, invalidate);
       onDispose(() => room.dispose());
@@ -465,7 +467,7 @@ export function mountTour({
   views.forEach((b, i) => (b.onclick = () => changeView(i)));
   filters.forEach((b) => (b.onclick = () => changeFilter(b)));
   listen(reduced, "change", () =>
-    changeView(reduced.matches || broken ? 1 : 0, false),
+    changeView(reduced.matches || lite || broken ? 1 : 0, false),
   );
   listen(window, "resize", size);
   scroll.subscribe(sync);
@@ -484,7 +486,7 @@ export function mountTour({
         stage.classList.remove("examining");
       }
     },
-    { rootMargin: "250% 0px" },
+    { rootMargin: "170% 0px" },
   ).observe(section);
   changeView(grid ? 1 : 0, false);
 }

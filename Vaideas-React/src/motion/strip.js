@@ -20,6 +20,7 @@ export function makeStrip(canvas, frames) {
   atlas.width = 2048;
   atlas.height = 1440;
   const ctx = atlas.getContext("2d");
+  ctx.imageSmoothingQuality = "high";
   ctx.fillStyle = "#090609";
   ctx.fillRect(0, 0, atlas.width, atlas.height);
   const texture = new THREE.CanvasTexture(atlas);
@@ -128,7 +129,7 @@ export function makeStrip(canvas, frames) {
       return;
     }
     renderer.setPixelRatio(
-      Math.min(devicePixelRatio, 1.45, 1800 / w, 1450 / h),
+      Math.min(devicePixelRatio, 1.65, 2400 / w, 1600 / h),
     );
     renderer.setSize(w, h, false);
   }

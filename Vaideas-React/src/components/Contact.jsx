@@ -1,8 +1,11 @@
+import contact from "../data/contact";
 import { useState, useRef } from "react";
 export default function Contact() {
   const form = useRef(null);
   const [notice, setNotice] = useState(
-    "Add the studio’s address in your email app before sending.",
+    contact.demo
+      ? "Add the studio’s address in your email app before sending."
+      : "Review your draft in your email app before sending.",
   );
   const [fallback, setFallback] = useState("");
   function message() {
@@ -21,10 +24,14 @@ export default function Contact() {
     event.preventDefault();
     setFallback("");
     window.location.href =
-      "mailto:?subject=Vaideas%20Works%20project%20brief&body=" +
+      "mailto:" +
+      (contact.demo ? "" : contact.email) +
+      "?subject=Vaideas%20Works%20project%20brief&body=" +
       encodeURIComponent(message());
     setNotice(
-      "Add the studio’s address to the draft. If your email app didn’t open, use Copy brief.",
+      contact.demo
+        ? "Add the studio’s address to the draft. If your email app didn’t open, use Copy brief."
+        : "If your email app didn’t open, use Copy brief.",
     );
   }
   async function copy() {

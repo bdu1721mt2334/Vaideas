@@ -136,14 +136,6 @@ work.push(
       "https://docs.google.com/file/d/1gVlUqB-JTGZs9WiKIzW03xZIl5rRZLXd/preview",
     ],
     [
-      "Studio pitch",
-      "Film & OTT",
-      "pitch",
-      "Pitch film",
-      "A second concept film from the Vaideas Works pitch collection.",
-      "https://docs.google.com/file/d/17JjGAnwAVpAHKCyTeVtzoDf4ue8Ax87W/preview",
-    ],
-    [
       "Jailer",
       "Key art",
       312,

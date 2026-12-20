@@ -1,10 +1,11 @@
+const lite = document.documentElement.classList.contains("lite");
 import { createScroll } from "./scroll";
 import { work } from "../data/projects";
 import { lifecycle } from "./lifecycle";
 import { mountStory } from "./story";
 import { mountCinema } from "./cinema";
 import { mountTour } from "./tour";
-import { mountAward } from "./award";
+import { mountRecognition } from "./recognition";
 
 export function mountMotion({ openProject, renderGrid }) {
   const life = lifecycle();
@@ -24,7 +25,7 @@ export function mountMotion({ openProject, renderGrid }) {
     ["Live experiences", "Live on", "Stage"],
     ["Brand campaigns", "Brands in", "Focus"],
   ];
-  const shots = all(".shots img");
+  const shots = all(".shots > *");
   let scene = 0,
     moving = false;
   async function changeScene(dir) {
@@ -33,7 +34,7 @@ export function mountMotion({ openProject, renderGrid }) {
     const past = shots[scene];
     scene = (scene + dir + shots.length) % shots.length;
     const next = shots[scene];
-    $(".jacket img").src = next.src;
+    $(".jacket img").src = next.src || shots[0].src;
     const [service, first, second] = services[scene];
     $(".serviceLine span").textContent = service;
     $("h1 span:first-child b").textContent = first;
@@ -53,43 +54,26 @@ export function mountMotion({ openProject, renderGrid }) {
 
     $(".count").textContent = "0" + (scene + 1);
     $(".rail div").style.transform = "translateX(" + scene * 100 + "%)";
-    next.classList.add("current");
+    // Swap the background and brand layer in the same frame as the heading.
+    // Only the incoming scene animates, so no old image can show through.
     past.classList.remove("current");
+    next.classList.add("current");
     if (!reduced.matches) {
-      next.style.zIndex = 2;
-      const opts = { duration: 1100, easing: "cubic-bezier(.65,0,.16,1)" };
-      const old = past.animate(
-        [
-          { opacity: 1, transform: "none" },
-          {
-            opacity: 0.2,
-            transform:
-              "translateZ(-320px) translateX(" +
-              -dir * 32 +
-              "%) rotateY(" +
-              dir * 20 +
-              "deg)",
-          },
-        ],
-        opts,
-      );
+      const opts = { duration: 700, easing: "cubic-bezier(.22,.72,.19,1)" };
       const incoming = next.animate(
         [
-          {
-            opacity: 0,
-            transform:
-              "translate3d(" +
-              dir * 60 +
-              "%,0,280px) rotateY(" +
-              -dir * 24 +
-              "deg)",
-          },
+          { opacity: 0.25, transform: `translateX(${dir * 3}%) scale(1.1)` },
           { opacity: 1, transform: "none" },
         ],
         opts,
       );
-      await Promise.allSettled([incoming.finished, old.finished]);
-      next.style.zIndex = "";
+      if (next.classList.contains("brandScene")) {
+        $(".brandOrbit").animate(
+          [{ opacity: 0 }, { opacity: 1 }],
+          { ...opts, duration: 480, delay: 100, fill: "backwards" },
+        );
+      }
+      await Promise.allSettled([incoming.finished]);
     }
     moving = false;
   }
@@ -178,7 +162,7 @@ export function mountMotion({ openProject, renderGrid }) {
   function animate() {
     cancelFrame(loop);
     if (
-      visible &&
+      !lite && visible &&
       !hero.inert &&
       !document.hidden &&
       !reduced.matches &&
@@ -277,6 +261,6 @@ export function mountMotion({ openProject, renderGrid }) {
   const story = mountStory(context);
   mountCinema({ ...context, ...story });
   mountTour({ ...context, ...story });
-  mountAward(context);
+  mountRecognition(context);
   return life.dispose;
 }

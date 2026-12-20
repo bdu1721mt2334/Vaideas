@@ -338,66 +338,10 @@
     font-size: clamp(1.4rem, 1.85vw, 3rem);
   }
 }
-#impact {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: #0c0b0a;
-  display: grid;
-  grid-template-columns: 1fr 1.13fr;
-  align-items: center;
-  gap: 4vw;
-}
-#impact:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(ellipse 42% 62% at 26% 52%, #4a361e, transparent);
-}
-.awardImage {
-  mix-blend-mode: screen;
-}
-.awardImage img {
-  height: min(76svh, 55vw);
-  object-fit: contain;
-  mask-image: radial-gradient(
-    ellipse closest-side,
-    #000 58%,
-    #000b 84%,
-    transparent 100%
-  );
-  filter: contrast(1.48);
-}
-.impactCopy h2,
 .player h2 {
   margin: 24px 0;
 }
-.impactCopy p {
-  color: #ddd;
-  font-size: clamp(1.08rem, 1.45vw, 1.55rem);
-  max-width: 45ch;
-}
-.stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px 24px;
-  margin: 3.2vw 0;
-}
-.stats div {
-  font: 400 clamp(3rem, 5.3vw, 8rem)/0.95 Display;
-  color: #ff6943;
-}
-.stats span {
-  display: block;
-  font: 400 clamp(1rem, 1.23vw, 1.7rem)/1.3 DM;
-  color: var(--text);
-  margin-top: 8px;
-}
-.stats b {
-  font-weight: 400;
-}
-#awards {
+#recognition {
   background: #1d1c1a;
 }
 .wins {
@@ -615,42 +559,10 @@
   .lastFrame > div {
     gap: 17px;
   }
-  #impact,
   #music,
   .wins {
     grid-template-columns: 1fr;
     gap: 40px;
-  }
-  #impact:before {
-    background: radial-gradient(
-      ellipse 70% 50% at 96% 23%,
-      #54301c,
-      transparent
-    );
-  }
-  .awardImage {
-    position: absolute;
-    right: -4vw;
-    top: 51px;
-    z-index: -1;
-    opacity: 0.7;
-  }
-  .awardImage img {
-    height: 57vw;
-    max-width: 37vw;
-  }
-  .impactCopy h2 {
-    font-size: 14vw;
-  }
-  .impactCopy p {
-    margin-top: 42px;
-    max-width: 90%;
-  }
-  .stats {
-    margin: 38px 0;
-  }
-  .stats span {
-    font-size: 1rem;
   }
   .wins {
     margin-top: 38px;
