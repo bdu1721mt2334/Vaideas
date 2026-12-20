@@ -36,7 +36,7 @@ export function mountTour({
     more = $("#moreInfo");
   let list = route,
     filter = "All",
-    grid = reduced.matches || lite;
+    grid = reduced.matches;
   let entrance = 0,
     lead = 0,
     loaded = false,
@@ -467,7 +467,7 @@ export function mountTour({
   views.forEach((b, i) => (b.onclick = () => changeView(i)));
   filters.forEach((b) => (b.onclick = () => changeFilter(b)));
   listen(reduced, "change", () =>
-    changeView(reduced.matches || lite || broken ? 1 : 0, false),
+    changeView(reduced.matches || broken ? 1 : 0, false),
   );
   listen(window, "resize", size);
   scroll.subscribe(sync);
