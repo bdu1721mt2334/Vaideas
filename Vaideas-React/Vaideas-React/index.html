@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0a0a09" />
+    <title>Vaideas Works — Creative & Entertainment Studio</title>
+    <meta
+      name="description"
+      content="An independent creative collective working across film, brand campaigns, original entertainment and live experiences."
+    />
+    <link rel="preload" as="image" media="(min-width:761px)" href="production.webp" />
+    <link rel="preload" as="image" media="(max-width:760px)" href="production-mobile.webp" />
+    <link
+      rel="preload"
+      as="font"
+      href="bebas-neue.ttf"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="preload" as="image" href="logo.webp" />
+    <script>
+      // Choose once so browser chrome and orientation changes never reset a tour.
+      const mode = new URLSearchParams(location.search).get("mode");
+      const connection = navigator.connection;
+      const phone = matchMedia("(pointer:coarse), (max-width: 760px)").matches;
+      const limited = (navigator.deviceMemory || 8) <= 4 ||
+        (navigator.hardwareConcurrency || 8) <= 4 ||
+        (navigator.deviceMemory == null && innerWidth <= 360);
+      if (mode === "lite" || (mode !== "full" && (connection?.saveData ||
+          /^(slow-2g|2g|3g)$/.test(connection?.effectiveType) || (phone && limited)))) {
+        document.documentElement.classList.add("lite");
+      }
+
+      if (
+        !location.hash && !document.documentElement.classList.contains("lite") &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      )
+        document.documentElement.classList.add("entering");
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
