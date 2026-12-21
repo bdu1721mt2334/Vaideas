@@ -651,3 +651,36 @@ footer.studioFooter {
   .collection { --size: min(48vw, 29svh); }
   .case-area { top: 27.5%; }
 }
+
+.studio .artProfile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  align-items: center;
+  gap: 3vw;
+  margin-top: max(54px, 7vw);
+  border-top: 1px solid #17171738;
+  padding-top: clamp(36px, 4vw, 80px);
+}
+.artProfile blockquote {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.36vw, 1.6rem);
+  line-height: 1.55;
+}
+.artProfile blockquote p:first-child {
+  font: 400 clamp(2.7rem, 5vw, 7rem)/1 Display, sans-serif;
+  letter-spacing: -.015em;
+}
+.artProfile blockquote p + p {
+  max-width: 53ch;
+  margin-top: 1em;
+}
+@media (max-width: 700px) {
+  .studio .artProfile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .artProfile figure:first-child img {
+    aspect-ratio: 4/5;
+    object-position: center 20%;
+  }
+}
