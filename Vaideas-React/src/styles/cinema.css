@@ -621,3 +621,69 @@ footer.studioFooter {
     width: min(94vw, 58svh);
   }
 }
+
+/* The flame occupies the top-center 38 x 45 pixels of the 420 x 198 logo. */
+@media (max-width: 760px), (max-width: 960px) and (pointer: coarse) {
+  .hero .serviceLine i,
+  em {
+    display: inline-block;
+    background: url(/logo.webp) center top / 1105.263% 440% no-repeat;
+    animation: vaideasFlame 1.6s ease-in-out infinite alternate;
+    transform-origin: center bottom;
+  }
+  .hero .serviceLine { gap: 8px; }
+  .hero .serviceLine i {
+    width: 14px;
+    height: 17px;
+    flex: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  /* Keep punctuation in the accessible text while showing the brand mark. */
+  em, .hero h1 em {
+    color: transparent;
+    width: max(8px, .235em);
+    height: max(10px, .28em);
+    margin-inline-start: .055em;
+    vertical-align: baseline;
+    line-height: 0;
+    overflow: hidden;
+  }
+  .mark { position: relative; }
+  .mark::after {
+    content: "";
+    position: absolute;
+    inset: 0 45.476% auto;
+    height: 22.727%;
+    background: url(/logo.webp) center top / 1105.263% 440% no-repeat;
+    transform-origin: center bottom;
+    animation: vaideasFlame 1.6s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  .face.jacket {
+    background: #210404 url(/red-haze.webp) 83% center / cover no-repeat;
+  }
+  .face.jacket img:not([src$="live.webp"]) {
+    visibility: hidden;
+  }
+  .face.jacket:has(img:not([src$="live.webp"]))::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url(/104.webp) center / cover no-repeat;
+    -webkit-mask: url(/cast-mask.svg) center / cover no-repeat;
+    mask: url(/cast-mask.svg) center / cover no-repeat;
+  }
+}
+@keyframes vaideasFlame {
+  0% { transform: scale(1); }
+  40% { transform: scale(.97, 1.08) skewX(-3deg); }
+  70% { transform: scale(1.04, 1.02) skewX(2deg); }
+  100% { transform: scale(.98, 1.12) skewX(-2deg); }
+}
+@media (max-width:760px) and (orientation:portrait) and (min-height:650px) {
+  .chapters { top: 44%; bottom: calc(42px + 2svh); align-content: center; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero .serviceLine i, em, .mark::after { animation: none; }
+}
