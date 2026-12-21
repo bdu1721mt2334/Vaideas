@@ -2,10 +2,10 @@ import brands from "../data/brands";
 
 // All four arcs stay in view together. Only the light moves along the paths.
 const arcs = [
-  [6, 1, 3, 8],
-  [9, 5, 0, 4, 10, 2],
-  [7, 11, 12, 14, 15, 19],
-  [16, 17, 13, 18],
+  [14, 0, 16],
+  [2, 4, 3, 5, 10],
+  [1, 7, 6, 8, 15],
+  [11, 12, 13, 9],
 ];
 
 export default function BrandOrbit() {
@@ -60,7 +60,7 @@ export default function BrandOrbit() {
         row.map((id, col) => {
           const [name, art] = brands[id];
           const dx =
-            (col - (row.length - 1) / 2) * (row.length === 4 ? 19.4 : 16.1);
+            (col - (row.length - 1) / 2) * (row.length === 3 ? 23 : 19.4);
           const y =
             [62, 189, 311, 438][r] +
             ([0.39, 0.13, -0.13, -0.39][r] * dx * dx) / 10;

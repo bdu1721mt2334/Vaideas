@@ -499,7 +499,7 @@ footer.studioFooter {
 .starMark {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: 13.5%;
+  width: 15.5%;
   height: 14%;
   pointer-events: auto;
 }
@@ -539,7 +539,7 @@ footer.studioFooter {
 .hero .shots > :not(.current) {
   visibility: hidden;
 }
-.starMark:is([title="Discovery Channel"],[title="Supreme Furniture"],[title="Edutech"],[title="Cipla Health"],[title="Tata International"],[title="Dabur"]) img {
+.starMark:is([title="OPPO"],[title="Dabur"],[title="Sun TV Network"]) img {
   filter: drop-shadow(0 0 0.8px #fffc) drop-shadow(0 0 1.5px #ffefe655);
 }
 
