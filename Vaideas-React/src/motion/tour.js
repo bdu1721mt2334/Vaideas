@@ -133,7 +133,7 @@ export function mountTour({
     lead = grid || reduced.matches ? 0 : storyUnit();
     section.style.setProperty("--lead", lead + "px");
     section.style.setProperty("--runway", (list.length + 1) * unit + "px");
-    if (!grid) room?.resize();
+    if (!grid && near) room?.resize();
     sync();
     invalidate();
   }
@@ -473,11 +473,12 @@ export function mountTour({
   );
   listen(window, "resize", size);
   resized(size).observe(stage);
-  scroll.subscribe(sync);
+  scroll.subscribe(() => { if (near) sync(); });
   watch(
     ([e]) => {
       near = e.isIntersecting;
       if (near) {
+        room?.resize();
         load();
         sync();
         invalidate();

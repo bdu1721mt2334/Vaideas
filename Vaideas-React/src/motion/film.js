@@ -16,6 +16,7 @@ export function createFilm({
   const gate = stage.querySelector(".filmGate"),
     canvas = gate.querySelector("canvas"),
     backup = gate.querySelector(".filmBackup");
+  let resizePending = false;
   let progress = 0,
     model,
     pending = false,
@@ -62,6 +63,7 @@ export function createFilm({
   function draw(now) {
     queued = false;
     if (!ready()) return;
+    if (resizePending && model) { model.resize(); resizePending = false; }
     const delta = now - last;
     if (!dirty && delta < 31) {
       schedule();
@@ -106,7 +108,7 @@ export function createFilm({
   });
   listen(canvas, "webglcontextlost", stopWebgl);
   listen(window, "resize", () => {
-    model?.resize();
+    if (ready()) model?.resize(); else resizePending = true;
     schedule();
   });
   listen(document, "visibilitychange", schedule);

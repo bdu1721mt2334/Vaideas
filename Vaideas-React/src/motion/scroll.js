@@ -11,7 +11,14 @@ export function createScroll({ listen, onDispose, requestFrame }, reduced) {
     lerp: 0.12,
     wheelMultiplier: 0.94,
     respectReducedMotion: true,
-    prevent: (node) => node.tagName === "DIALOG" || node.tagName === "TEXTAREA",
+    prevent: (node) => node.tagName === "DIALOG",
+    // Hand the wheel to the field only while its own text can scroll.
+    virtualScroll: ({ event, deltaY }) => {
+      const field = event.target;
+      if (event.type !== "wheel" || field?.tagName !== "TEXTAREA") return true;
+      const max = field.scrollHeight - field.clientHeight;
+      return deltaY > 0 ? field.scrollTop >= max - 1 : field.scrollTop <= 0;
+    },
   });
   const dialogs = [...document.querySelectorAll("dialog")];
   const lockPage = () => {

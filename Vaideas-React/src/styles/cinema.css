@@ -596,3 +596,29 @@ footer.studioFooter {
     height: calc(100dvh + var(--lead, 100svh) + var(--runway, 950vh));
   }
 }
+
+/* Give the square artwork space above the moving filmstrip. */
+.hero:has(.familyPoster.current) {
+  background: radial-gradient(ellipse at 70% 42%, #10685f, #083031 35%, #080709 72%);
+}
+.hero .shots img.familyPoster {
+  inset: 13% auto auto 70%;
+  translate: -50% 0;
+  width: auto;
+  height: min(85%, 49vw);
+  object-fit: contain;
+  mask-image: linear-gradient(transparent, black 2%, black 62%, transparent 98%),
+              linear-gradient(90deg, transparent, black 6%, black 93%, transparent);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+@media (max-aspect-ratio:19/20) {
+  .hero:has(.familyPoster.current) {
+    background: radial-gradient(ellipse at 50% 28%, #116e66, #07191b 42%, #080204 68%);
+  }
+  .hero .shots img.familyPoster {
+    left: 50%;
+    top: 16%;
+    height: min(84%, 95vw);
+  }
+}

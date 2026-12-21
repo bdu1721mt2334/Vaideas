@@ -128,11 +128,12 @@ export function mountMotion({ openProject, renderGrid }) {
     loop = 0,
     last = 0;
   function resize() {
+    if (w === hero.clientWidth && h === hero.clientHeight) return;
     w = dust.width = hero.clientWidth;
     h = dust.height = hero.clientHeight;
   }
   resize();
-  listen(window, "resize", resize);
+  life.resized(resize).observe(hero);
   const sparks = Array.from({ length: 125 }, () => ({
     x: Math.random(),
     y: Math.random(),

@@ -1,7 +1,7 @@
 export default [
   ["OPPO", "brands/Oppo.webp"],
   ["Vadilal", "brand-10.svg"],
-  ["Sun TV Network", "brands/Sun.webp"],
+  ["Sun TV Network", "brands/SunNetwork.webp"],
   ["Sony LIV", "brand-4.svg"],
   ["JioHotstar", "brands/Hotstar.webp"],
   ["Tadka on JioHotstar", "brands/Tadka.webp"],
@@ -13,7 +13,7 @@ export default [
   ["Cartoon Network", "brands/Cartoon.webp"],
   ["POGO", "brands/Pogo.webp"],
   ["Animal Planet", "brands/Animal.webp"],
-  ["Sunrisers Hyderabad", "brand-6.svg"],
+  ["Sunrisers Hyderabad", "brands/Sunrisers.webp"],
   ["Dabur", "brand-9.svg"],
   ["Chennaiyin FC", "brands/Chennaiyin.webp"],
 ];

@@ -116,10 +116,10 @@ export default function Opening() {
               <div className="lens">
                 <div className="shots">
                   <img
-                    className="current"
-                    src={cameraImage}
+                    className="familyPoster current"
+                    src="104.webp"
                     fetchPriority="high"
-                    alt=""
+                    alt="Family Oda Fun Ah Paaru Kanna"
                   />
                   <img src="live.webp" fetchPriority="low" alt="" />
                   <div className="brandScene" />
