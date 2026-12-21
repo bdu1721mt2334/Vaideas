@@ -577,3 +577,22 @@ footer.studioFooter {
   header nav#links { max-height:calc(100svh - 84px);overflow-y:auto;overscroll-behavior:contain;grid-auto-rows:max-content }
   header nav#links a {text-align:center;text-indent:.085em}
 }
+
+/* Keep the scroll distance fixed as mobile browser controls retract.
+   The visible layers grow independently to cover the exposed screen. */
+@media (max-width: 900px), (pointer: coarse) {
+  @media (prefers-reduced-motion: no-preference) {
+    #opening .stage {
+      min-height: 100vh;
+      min-height: 100dvh;
+      box-shadow: 0 0 0 max(0px, 100lvh - 100svh) #151112;
+    }
+  }
+  #exhibition:not(.index) .galleryStage {
+    height: 100vh;
+    height: 100dvh;
+  }
+  #exhibition:not(.index) {
+    height: calc(100dvh + var(--lead, 100svh) + var(--runway, 950vh));
+  }
+}

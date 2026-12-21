@@ -28,6 +28,9 @@ export function mountStory({
     const t = clamp((x - a) / (b - a));
     return t * t * (3 - 2 * t);
   }
+  // finish.css reserves 5.45 stable viewport units for the opening.
+  // Using the changing visual height here would rewind the animation on scroll.
+  const storyUnit = () => opening.offsetHeight / 5.45;
   const stops = [0.94, 1.73, 2.49, 3.3];
   const turns = [1.07, 1.86, 2.62];
   const ticks = all(".ticks button"),
@@ -38,7 +41,7 @@ export function mountStory({
   );
   $("#firstStory").onclick = () => jumpChapter(1);
   function jumpChapter(n) {
-    scroll.travel(opening.offsetTop + stops[n] * stage.offsetHeight);
+    scroll.travel(opening.offsetTop + stops[n] * storyUnit());
   }
   const progress = $("#progress"),
     artArea = $(".case-area"),
@@ -52,6 +55,7 @@ export function mountStory({
       width = stage.clientWidth;
     layout = {
       height,
+      timelineHeight: storyUnit(),
       width,
       size: artArea.offsetWidth,
       cx: artArea.offsetLeft,
@@ -100,7 +104,7 @@ export function mountStory({
       portraits.forEach((p) => (p.style.transform = ""));
       return;
     }
-    const { width, height, size, cx, cy } = layout;
+    const { width, height, timelineHeight, size, cx, cy } = layout;
     const tr = team.getBoundingClientRect();
     if (tr.top < innerHeight + 150 && tr.bottom > -150) {
       const f =
@@ -113,8 +117,8 @@ export function mountStory({
       });
     }
     // Once the opening has faded, avoid updating all four sleeves on each gallery frame.
-    if (y > 4.6 * height && position >= 4.6) return;
-    const target = clamp(y / height, 0, 5.45);
+    if (y > 4.6 * timelineHeight && position >= 4.6) return;
+    const target = clamp(y / timelineHeight, 0, 5.45);
     const dt = clamp(now - lastTime, 1, 52);
     lastTime = now;
     if (
@@ -187,7 +191,7 @@ export function mountStory({
         (cx - width * 0.5) * fold + "px " + (cy - height * 0.5) * fold + "px";
     }
     if (collection.inert !== t < 0.5) collection.inert = t < 0.5;
-    if (y < height * 4.65 || cur === -1) {
+    if (y < timelineHeight * 4.65 || cur === -1) {
       const change = turns.map((start) => smooth(t, start, start + 0.53));
       const index = change.filter((p) => p > 0.5).length;
       const time = change.reduce((a, b) => a + b, 0);
@@ -306,5 +310,5 @@ export function mountStory({
   });
   listen(collection, "pointerleave", () => ($(".set").style.rotate = "y 0deg"));
 
-  return { clamp, smooth, stage };
+  return { clamp, smooth, stage, storyUnit };
 }

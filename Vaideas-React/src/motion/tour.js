@@ -13,6 +13,8 @@ export function mountTour({
   fine,
   listen,
   watch,
+  resized,
+  storyUnit,
   requestFrame,
   signal,
   onDispose,
@@ -126,8 +128,9 @@ export function mountTour({
   });
   function size() {
     clearPrompt();
-    unit = clamp(stage.clientHeight * 0.24, 145, 250);
-    lead = grid || reduced.matches ? 0 : $(".stage").offsetHeight;
+    const stableHeight = reduced.matches ? stage.clientHeight : storyUnit();
+    unit = clamp(stableHeight * 0.24, 145, 250);
+    lead = grid || reduced.matches ? 0 : storyUnit();
     section.style.setProperty("--lead", lead + "px");
     section.style.setProperty("--runway", (list.length + 1) * unit + "px");
     if (!grid) room?.resize();
@@ -320,7 +323,7 @@ export function mountTour({
     if (move) {
       scroll.refresh();
       scroll.jump(
-        section.offsetTop + (reduced.matches ? 0 : $(".stage").offsetHeight),
+        section.offsetTop + (reduced.matches ? 0 : storyUnit()),
       );
     }
     sync();
@@ -469,6 +472,7 @@ export function mountTour({
     changeView(reduced.matches || broken ? 1 : 0, false),
   );
   listen(window, "resize", size);
+  resized(size).observe(stage);
   scroll.subscribe(sync);
   watch(
     ([e]) => {
