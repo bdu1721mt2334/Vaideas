@@ -1,4 +1,3 @@
-const lite = document.documentElement.classList.contains("lite");
 // A single strip of film, from the bottom of the opening shot to the chapter stack.
 const frames = [
   452, 497, 275, 180, 211, 490, 263, 563, 516, 530, 150, 596, 199, 104, 549,
@@ -51,7 +50,6 @@ export function createFilm({
   async function init() {
     if (pending || reduced.matches) return;
     pending = true;
-    if (lite) return stopWebgl();
     try {
       const { makeStrip } = await import("./strip.js");
       if (signal.aborted) return;
@@ -83,11 +81,11 @@ export function createFilm({
       reveal = smooth(t, 0, 0.4),
       exit = smooth(t, 0.5, 0.94);
     const alpha = (1 - exit) * (0.77 + 0.23 * reveal);
-    gate.style.opacity = lite ? 0.88 * (1 - smooth(t, 0.04, 0.43)) : alpha;
+    gate.style.opacity = alpha;
     gate.style.setProperty("--clear", 36 * (1 - reveal) + "%");
     gate.style.setProperty("--opaque", 56 * (1 - reveal) + "%");
     if (model) model.render({ t, reveal, exit, x, y, clock });
-    else if (!lite && !backup.hidden)
+    else if (!backup.hidden)
       backup.style.transform =
         "translate3d(" +
         (0.4 - t) * 28 +

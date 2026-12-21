@@ -23,20 +23,8 @@
     />
     <link rel="preload" as="image" href="logo.webp" />
     <script>
-      // Choose once so browser chrome and orientation changes never reset a tour.
-      const mode = new URLSearchParams(location.search).get("mode");
-      const connection = navigator.connection;
-      const phone = matchMedia("(pointer:coarse), (max-width: 760px)").matches;
-      const limited = (navigator.deviceMemory || 8) <= 4 ||
-        (navigator.hardwareConcurrency || 8) <= 4 ||
-        (navigator.deviceMemory == null && innerWidth <= 360);
-      if (mode === "lite" || (mode !== "full" && (connection?.saveData ||
-          /^(slow-2g|2g|3g)$/.test(connection?.effectiveType) || (phone && limited)))) {
-        document.documentElement.classList.add("lite");
-      }
-
       if (
-        !location.hash && !document.documentElement.classList.contains("lite") &&
+        !location.hash &&
         !matchMedia("(prefers-reduced-motion: reduce)").matches
       )
         document.documentElement.classList.add("entering");

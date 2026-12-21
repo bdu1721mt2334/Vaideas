@@ -1,4 +1,3 @@
-const lite = document.documentElement.classList.contains("lite");
 export function mountTour({
   scroll,
   $,

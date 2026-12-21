@@ -1,4 +1,3 @@
-const lite = document.documentElement.classList.contains("lite");
 import { createScroll } from "./scroll";
 import { work } from "../data/projects";
 import { lifecycle } from "./lifecycle";
@@ -108,7 +107,7 @@ export function mountMotion({ openProject, renderGrid }) {
   });
   const lens = $(".lens");
   listen(hero, "pointermove", (e) => {
-    if (!fine.matches || reduced.matches) return;
+    if ((!fine.matches && e.pointerType !== "touch") || reduced.matches) return;
     lens.style.setProperty(
       "--rx",
       (e.clientY / innerHeight - 0.5) * -1.4 + "deg",
@@ -117,6 +116,10 @@ export function mountMotion({ openProject, renderGrid }) {
       "--ry",
       (e.clientX / innerWidth - 0.5) * 1.55 + "deg",
     );
+  });
+  listen(hero, "pointerleave", () => {
+    lens.style.removeProperty("--rx");
+    lens.style.removeProperty("--ry");
   });
   const dust = $("#dust"),
     c = dust.getContext("2d");
@@ -162,7 +165,7 @@ export function mountMotion({ openProject, renderGrid }) {
   function animate() {
     cancelFrame(loop);
     if (
-      !lite && visible &&
+      visible &&
       !hero.inert &&
       !document.hidden &&
       !reduced.matches &&

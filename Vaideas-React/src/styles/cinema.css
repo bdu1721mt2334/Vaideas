@@ -577,15 +577,3 @@ footer.studioFooter {
   header nav#links { max-height:calc(100svh - 84px);overflow-y:auto;overscroll-behavior:contain;grid-auto-rows:max-content }
   header nav#links a {text-align:center;text-indent:.085em}
 }
-
-/* Keep mobile navigation and chapter transitions. Skip continuous effects. */
-.lite :is(.shots,.stardust i,.glint,.vinyl,.card,.disc,.bars i) {animation:none!important}
-.lite #dust {display:none}
-.lite .grid .card {opacity:1;transform:none}
-.lite .grid .art {background-image:none;filter:none}
-.lite .stage .filmBackup:not([hidden]) {top:40%;transform:rotate(-8deg);max-height:11svh}
-.lite .stage .filmGate {translate:none}
-.lite .filmBackup img {min-width:0;object-fit:cover}
-@media (max-aspect-ratio:19/20) {
-  .lite .stage .filmBackup:not([hidden]) {top:44%;width:143%;left:-21.5%;transform:rotate(-7deg)}
-}

@@ -256,7 +256,7 @@ export function mountStory({
   measure();
   portraits.forEach((el) => {
     listen(el, "pointerenter", (e) => {
-      if (reduced.matches || !fine.matches) return;
+      if (reduced.matches || (!fine.matches && e.pointerType !== "touch")) return;
       const box = el.getBoundingClientRect();
       const velocity = clamp(
         (e.clientX - box.left) / box.width - 0.5,
@@ -292,7 +292,7 @@ export function mountStory({
       lightFrame = requestFrame(illuminate);
   }
   listen(hero, "pointermove", (e) => {
-    if (reduced.matches || hero.inert || !fine.matches) return;
+    if (reduced.matches || hero.inert || (!fine.matches && e.pointerType !== "touch")) return;
     target.x = e.clientX;
     target.y = e.clientY;
     if (!hero.classList.contains("lit")) Object.assign(pos, target);
@@ -301,7 +301,7 @@ export function mountStory({
   });
   listen(hero, "pointerleave", () => hero.classList.remove("lit"));
   listen(collection, "pointermove", (e) => {
-    if (!fine.matches || reduced.matches) return;
+    if ((!fine.matches && e.pointerType !== "touch") || reduced.matches) return;
     $(".set").style.rotate = "y " + (e.clientX / innerWidth - 0.5) * 12 + "deg";
   });
   listen(collection, "pointerleave", () => ($(".set").style.rotate = "y 0deg"));

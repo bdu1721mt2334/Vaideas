@@ -2,7 +2,7 @@ import { work } from "../data/projects";
 
 function tilt(event) {
   if (
-    !matchMedia("(pointer:fine) and (prefers-reduced-motion: no-preference)")
+    !matchMedia("(prefers-reduced-motion: no-preference)")
       .matches
   )
     return;
@@ -37,6 +37,8 @@ export default function ProjectGrid({ filter, onSelect }) {
             key={image}
             className="card"
             style={{ animationDelay: (index % 2) * 0.09 + "s" }}
+            onPointerDown={tilt}
+            onPointerCancel={reset}
             onPointerMove={tilt}
             onPointerLeave={reset}
             onClick={() => onSelect(item)}
