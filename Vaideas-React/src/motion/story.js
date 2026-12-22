@@ -112,7 +112,7 @@ export function mountStory({
       portraits.forEach((el, i) => {
         el.style.transform =
           "translate3d(0," +
-          (i === 1 ? 1 : -1) * f * Math.min(83, width * 0.05) +
+          (i % 2 === 1 ? 1 : -1) * f * Math.min(83, width * 0.05) +
           "px,0)";
       });
     }

@@ -74,7 +74,7 @@ export default function Contact() {
             />
           </label>
           <label>
-            Mobile number (optional)
+            Mobile number
             <input
               name="mobile"
               type="tel"
