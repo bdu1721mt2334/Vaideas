@@ -32,7 +32,7 @@ Hover over a gallery image and choose **Open print**. In the close-up, hover to 
 - **src/styles/** holds the stylesheets in the order imported by main.jsx.
 - **public/** contains the artwork, logo, fonts, license files, score and showreel. To replace an image without changing the data, use the same filename.
 
-The local reel and music are included. Individual films open on YouTube or Google Drive and depend on internet access and the owner's sharing settings. The contact form prepares an email draft or copies the brief. Replace the sample details in src/data/contact.js and set demo to false to activate footer links and prefill the draft recipient. The third hero scene uses public/brand-*.svg and src/data/brands.js. There is no mail server or database.
+The local reel and music are included. Individual films open on YouTube or Google Drive and depend on internet access and the owner's sharing settings. The contact form prepares an email draft or copies the brief. Edit src/data/contact.js to update the footer, social links and draft recipient. Blank social URLs display icons only. The third hero scene uses public/brand-*.svg and src/data/brands.js. There is no mail server or database.
 
 ## Build for hosting
 

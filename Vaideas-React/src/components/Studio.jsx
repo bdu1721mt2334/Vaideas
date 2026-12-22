@@ -34,8 +34,7 @@ export default function Studio() {
               <h3>Sathish</h3>Social Media & Digital Growth
             </figcaption>
           </figure>
-        </div>
-        <article className="artProfile" aria-labelledby="peer-name">
+
           <figure>
             <img
               loading="lazy"
@@ -50,19 +49,7 @@ export default function Studio() {
               Creative Director – Art
             </figcaption>
           </figure>
-          <blockquote>
-            <p>I ink, therefore I am<em>.</em></p>
-            <p>
-              I am a BFA graduate who began my career in publicity design.
-              I accidentally stepped into the world of design and never really
-              left it. What started as a role quickly turned into a way of thinking.
-            </p>
-            <p>
-              Over time, design moved from being what I do to how I see, observe,
-              and respond to everything around me.
-            </p>
-          </blockquote>
-        </article>
+        </div>
       </section>
     </>
   );

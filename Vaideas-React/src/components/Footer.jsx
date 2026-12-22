@@ -1,7 +1,7 @@
 import contact from "../data/contact";
 
 function Detail({ href, children }) {
-  return contact.demo ? <span>{children}</span> : <a href={href}>{children}</a>;
+  return contact.demo || !href ? <span>{children}</span> : <a href={href}>{children}</a>;
 }
 
 export default function Footer() {

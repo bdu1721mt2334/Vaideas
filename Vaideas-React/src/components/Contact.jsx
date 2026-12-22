@@ -10,13 +10,15 @@ export default function Contact() {
   const [fallback, setFallback] = useState("");
   function message() {
     const data = new FormData(form.current);
+    const mobile = data.get("mobile").trim();
     return (
       "Hello Vaideas Works,\n\n" +
       data.get("project").trim() +
       "\n\n" +
       data.get("name").trim() +
       "\n" +
-      data.get("email").trim()
+      data.get("email").trim() +
+      (mobile ? "\nMobile: " + mobile : "")
     );
   }
 
@@ -69,6 +71,18 @@ export default function Contact() {
               autoComplete="email"
               required
               maxLength="180"
+            />
+          </label>
+          <label>
+            Mobile number (optional)
+            <input
+              name="mobile"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              maxLength="30"
+              pattern="[ ]*\+?(?:[ \(\)\-]*[0-9]){7,15}[ \)]*"
+              title="Enter 7 to 15 digits, with an optional country code."
             />
           </label>
           <label>

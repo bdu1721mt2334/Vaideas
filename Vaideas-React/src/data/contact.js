@@ -1,11 +1,11 @@
-// Replace all sample values, then set demo to false to activate the links.
+// Add each social profile URL when available. Blank entries show icons only.
 export default {
-  demo: true,
+  demo: false,
   email: "reachus@vaideasworks.com",
-  phone: "+91 99404 31310",
+  phone: "+91 9940431310",
   social: {
-    Instagram: "https://example.com/instagram",
-    LinkedIn: "https://example.com/linkedin",
-    YouTube: "https://example.com/youtube",
+    Instagram: "",
+    LinkedIn: "",
+    YouTube: "",
   },
 };
