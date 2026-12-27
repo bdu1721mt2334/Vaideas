@@ -1,0 +1,20 @@
+{
+  "name": "@vaideas/backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env server/start.js --api-only",
+    "start": "node --env-file-if-exists=.env server/start.js",
+    "test": "node --test",
+    "authorize": "node --env-file=.env scripts/authorize.js",
+    "check": "node --env-file-if-exists=.env scripts/check.js"
+  },
+  "dependencies": {
+    "nodemailer": "^11.4.1",
+    "sirv": "^3.0.2"
+  }
+}

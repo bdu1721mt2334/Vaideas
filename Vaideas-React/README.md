@@ -1,44 +1,64 @@
-# Vaideas Works
+# Vaideas Works for Hostinger
 
-An editable React + Vite frontend for the Vaideas Works portfolio. The curved 3D filmstrip and project room use Three.js. The intro and storytelling transitions use canvas, CSS and browser animation APIs.
+The frontend folder contains React, Vite, styling and artwork. The backend folder contains the Node.js contact server, Gmail integration, email logo, tests and private configuration. One Node.js app serves both on the same domain. No database is required.
 
-## Run locally
+## 1. Open the project on Windows
 
-1. Extract the ZIP and open the **Vaideas-React** folder in VS Code. Open the folder containing `package.json`.
-2. Install Node.js 22.12 or newer if you don't have Node installed.
-3. In the VS Code terminal, run the following commands.
+Extract the source ZIP. In VS Code open the main Vaideas-Hostinger folder containing both frontend and backend. Use Node.js 24.x and run the commands from that main folder.
 
-```sh
-npm install
-npm run dev
+```powershell
+npm.cmd ci
+npm.cmd test
 ```
 
-Open the Local URL printed by Vite, normally http://localhost:5173/. Use Ctrl+C to stop the server. On Windows, if PowerShell blocks npm.ps1, use `npm.cmd install` and `npm.cmd run dev` or switch the terminal to Command Prompt.
+You can already preview the site with npm.cmd run dev. The contact form needs the next step to send email.
 
-Run the site through Vite. Opening index.html directly from a file manager won't compile JSX.
+## 2. Connect Gmail locally
 
-## Scrolling and gallery controls
+Read [the Google setup guide](backend/GMAIL-SETUP.md). Edit **backend/.env** in VS Code. If you cloned the code through Git, create backend/.env from backend/.env.example first. Never commit a filled .env file.
 
-Lenis handles wheel input, links and chapter movement. Touch scrolling keeps native momentum. To tune desktop motion, edit `lerp` (0.12) and `wheelMultiplier` (0.94) in `src/motion/scroll.js`. The gallery tour and drag controls share the same scroll position. Opening a project or showreel pauses page scrolling.
+| Variable | What to enter |
+| --- | --- |
+| MAIL_MODE | Keep test during development. Switch to live only when ready to send mail to actual visitors. |
+| GMAIL_SENDER | Full Gmail or Workspace address you will authorize |
+| CONTACT_TO | Studio inbox. The default is reachus@vaideasworks.com. |
+| TEST_INBOX | Optional address you control during testing. If empty, both test messages go to GMAIL_SENDER. Remove this setting for live mode. |
+| GOOGLE_CLIENT_ID | Web application client ID from Google Auth Platform |
+| GOOGLE_CLIENT_SECRET | The matching OAuth client secret |
+| GOOGLE_REFRESH_TOKEN | Leave blank for the local authorization command to fill |
+| SITE_ORIGIN | Blank locally. On the host use the exact HTTPS origin with no final slash. |
+| CONTACT_QUOTA_DIR | Optional private directory for daily counters. Use a persistent, writable path on the server. |
+| PORT | Leave commented out. The local default is 3000 and the host can supply a port. |
 
-Hover over a gallery image and choose **Open print**. In the close-up, hover to reveal **Open** or tap the poster to see the project. Use **Back to gallery**, Escape or the area around the print to leave the close-up.
-
-## Make changes
-
-- **src/App.jsx** controls section order and keeps the selected project and gallery filter in React state.
-- **src/components/** contains the page sections, including Opening, Gallery, ProjectGrid, ProjectDialog, Recognition and Contact.
-- **src/data/projects.js** holds the 52 project records, alternate images and extra film links. Keep the artwork numbers unique. The featured stories and tour refer to the first few entries by position, so append new projects at the end. Use the same category spelling as the existing records.
-- **src/motion/** contains the animation timeline, scene controls, and Three.js gallery. The opening film is controlled by film.js and strip.js. Edit the frames array in film.js to change the artwork. The room module is loaded as the gallery approaches the viewport.
-- **src/styles/** holds the stylesheets in the order imported by main.jsx.
-- **public/** contains the artwork, logo, fonts, license files, score and showreel. To replace an image without changing the data, use the same filename.
-
-The local reel and music are included. Individual films open on YouTube or Google Drive and depend on internet access and the owner's sharing settings. The contact form prepares an email draft or copies the brief. Edit src/data/contact.js to update the footer, social links and draft recipient. Blank social URLs display icons only. The third hero scene uses public/brand-*.svg and src/data/brands.js. There is no mail server or database.
-
-## Build for hosting
-
-```sh
-npm run build
-npm run preview
+```powershell
+npm.cmd run authorize
+npm.cmd run check
+npm.cmd run dev
 ```
 
-Use the URL printed by the preview server to check the production build. Publish the contents of the generated **dist** folder to a static host. The source ZIP omits generated builds and installed dependencies.
+Open the URL printed by Vite, normally http://localhost:5173. The local API runs on port 3000. Stop both with Ctrl+C. Restart after editing backend/.env. The check command validates settings and folder access. It does not send messages or verify the Google token with Gmail.
+
+## 3. Test the contact form
+
+Use sample details and a visitor address you own. Submit once and check both the studio enquiry and logo confirmation in your test inbox. Check Spam and Sent as well. A click should lock the button, then success should clear the form. Submit a total of three times using that visitor address. A fourth attempt should show the daily limit toast and send no emails. The day resets at midnight IST. Testing and live delivery have separate allowances.
+
+To check the production build locally, stop the dev server first and run the following.
+
+```powershell
+npm.cmd run build
+npm.cmd start
+```
+
+Open http://localhost:3000 and http://localhost:3000/api/health. The health check confirms the server is running. Verify email separately.
+
+## 4. Upload after testing
+
+Run the following whenever you change the source and are ready to deploy.
+
+```powershell
+npm.cmd run hostinger
+```
+
+This builds the latest frontend and creates **release/Vaideas-Hostinger-Upload.zip** with the compiled site, Node.js server and production dependency lock. It excludes backend/.env, local test data, scripts, tests and node_modules. Upload that file through Hostinger's Node.js web app flow. Follow [HOSTINGER.md](HOSTINGER.md) before switching the domain.
+
+The source version and upload version serve different purposes. Keep this source project for future edits. See [frontend/README.md](frontend/README.md) for the component and asset locations.
