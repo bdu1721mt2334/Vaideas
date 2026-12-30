@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import sirv from "sirv";
 import { createContact } from "./contact.js";
 import { settings } from "./settings.js";
+import { serveScheduledMaintenance } from "./maintenance.js";
 
 const { env, errors } = settings(process.env);
 if (errors.length) console.warn("Contact form disabled.", ...errors);
@@ -21,6 +22,7 @@ createServer((req, res) => {
     res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
     return res.end(JSON.stringify({ ok: true }));
   }
+  if (files && serveScheduledMaintenance(req, res)) return;
   if (files) return files(req, res);
   res.writeHead(404).end();
 }).listen(port, apiOnly ? "127.0.0.1" : undefined, () => {

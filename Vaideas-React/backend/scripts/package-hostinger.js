@@ -31,7 +31,7 @@ includeRuntime(dependencies);
 files["package-lock.json"] = json({ name: app.name, version, lockfileVersion: 3, requires: true, packages });
 
 // Explicit allowlist. Never include the backend environment or the local credentials.
-for (const file of ["start.js", "contact.js", "settings.js", "gmail.js", "daily-limit.js", "logo.png"]) {
+for (const file of ["start.js", "maintenance.js", "maintenance.html", "contact.js", "settings.js", "gmail.js", "daily-limit.js", "logo.png"]) {
   const path = "backend/server/" + file;
   files[path] = read(path);
 }
